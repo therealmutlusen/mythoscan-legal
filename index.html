@@ -10,6 +10,10 @@
   .meta { color: #6e6e73; font-size: 0.9rem; }
   nav { margin: 1rem 0 2rem; }
   nav a { margin-right: 1rem; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #000; color: #f2f2f7; }
+    .meta { color: #98989d; }
+  }
 </style>
 </head>
 <body>
@@ -19,15 +23,16 @@
   <a href="#de">Deutsch</a>
 </nav>
 
+<!-- ─────────────────────────────  ENGLISH  ───────────────────────────── -->
 <section id="en">
 <h1>MythoScan Privacy Policy</h1>
-<p class="meta">Last updated: 24 July 2026 · Package: com.ms.mythoscan</p>
+<p class="meta">Last updated: 30 July 2026 · App ID: com.ms.mythoscan</p>
 <p>MythoScan (“the App”) is a document-scanner application that runs on your device. This policy explains what data the App handles and what we do <em>not</em> collect.</p>
 
 <h2>1. Summary</h2>
 <ul>
   <li><strong>No account required.</strong> You do not create a MythoScan account.</li>
-  <li><strong>No MythoScan servers.</strong> Scans, PDFs, OCR text, and signatures stay on your device (or on cloud storage <em>you</em> choose).</li>
+  <li><strong>No MythoScan servers.</strong> Scans, PDFs, recognized text, and signatures stay on your device (or on cloud storage <em>you</em> choose).</li>
   <li><strong>No ads and no ad tracking.</strong></li>
   <li><strong>Optional purchases</strong> are processed by Google Play / Apple; we never see your payment card details.</li>
 </ul>
@@ -37,84 +42,145 @@
 <ul>
   <li><strong>Camera</strong> — to capture document photos.</li>
   <li><strong>Photo library</strong> — when you import images or save exported photos.</li>
-  <li><strong>Local storage</strong> — to save PDFs, thumbnails, OCR sidecars, and preferences.</li>
-  <li><strong>Notifications</strong> (optional) — only if you enable expiry reminders for documents you track.</li>
+  <li><strong>Local storage</strong> — to save PDFs, thumbnails, recognized text, and preferences.</li>
+  <li><strong>Notifications</strong> (optional) — only if you enable expiry reminders for documents you track. These are scheduled on your device; no server sends them.</li>
 </ul>
-<p>Document images, recognized text (OCR), machine-readable zone (MRZ) fields used for expiry detection, integrity hashes, and drawn signatures are processed <strong>on-device</strong>. We do not upload them to MythoScan-operated servers. The App deliberately does not persist personal identity data from MRZ (for example holder names) in file metadata.</p>
+<p>Document images, recognized text, machine-readable zone (MRZ) fields used for expiry detection, integrity hashes, and drawn signatures are processed <strong>on-device</strong>. We do not upload them to MythoScan-operated servers. The App deliberately does not persist personal identity data from MRZ (for example holder names) in file names or file metadata.</p>
 
 <h2>3. Optional cloud backup</h2>
-<p>If you enable cloud backup, files are uploaded to a provider <em>you</em> connect (for example Google Drive, Dropbox, or iCloud) under your own account. Optional end-to-end encryption keeps blob contents unreadable without your passphrase. MythoScan does not operate that cloud storage.</p>
+<p>Cloud backup is optional and switched off by default. If you enable it, files are uploaded to a provider <em>you</em> connect — iCloud Drive, Google Drive, or Dropbox — under your own account. Optional end-to-end encryption keeps file contents unreadable without your passphrase, which is never transmitted to us and cannot be reset by anyone, including us. MythoScan does not operate that cloud storage and cannot read your files there.</p>
 
-<h2>4. Purchases (MythoScan Pro)</h2>
-<p>In-app purchases are handled by Google Play Billing (Android) or Apple In-App Purchase (iOS). Receipt validation may use RevenueCat as a purchase infrastructure provider. We do not receive your full payment information. Purchase status is stored on-device so Pro features can unlock.</p>
+<h2>4. Signing in to a cloud provider</h2>
+<p>Connecting Google Drive or Dropbox uses that provider's own sign-in component inside the App. This happens <strong>only</strong> inside Cloud Backup, and only so the App may write backup files into your own storage. It does not create a MythoScan account and is not a way to sign in to the App.</p>
+<p>Google's sign-in component declares that it may collect your <strong>name, email address, phone number, coarse location, user ID, device ID, and usage data</strong>, linked to your Google identity, for app functionality and Google's own analytics. <strong>That breadth comes from Google's component, not from MythoScan</strong>: the App only requests permission to store files in your Drive, and does not receive, request, or retain those fields. Because that component is part of the App, Google's platforms require us to disclose it, which is why it appears on our store privacy label. If you never enable Google Drive backup, you never encounter it.</p>
+<p>Dropbox is connected over a standard web sign-in and grants the App access to an app-specific folder in your Dropbox. iCloud Drive uses your device's existing Apple Account and requires no separate sign-in.</p>
 
-<h2>5. Analytics and crash reporting</h2>
-<p>MythoScan does not include third-party advertising SDKs or behavioral analytics SDKs. Platform stores (Google Play / Apple) may collect install and crash statistics under their own policies.</p>
+<h2>5. Purchases (MythoScan Pro)</h2>
+<p>In-app purchases are handled by Google Play Billing (Android) or Apple In-App Purchase (iOS). Receipt validation uses RevenueCat as purchase infrastructure, which processes your <strong>purchase history</strong> and an app-generated identifier for the purpose of unlocking Pro features. This identifier is not your name or email, and purchase data is not used for advertising. We do not receive your full payment information. Purchase status is also stored on-device so Pro features can unlock offline.</p>
 
-<h2>6. Children</h2>
+<h2>6. Analytics and crash reporting</h2>
+<p>MythoScan does not include third-party advertising SDKs or behavioral analytics SDKs, and does no cross-app or cross-site tracking. Platform stores (Google Play / Apple) may collect install and crash statistics under their own policies.</p>
+
+<h2>7. Children</h2>
 <p>The App is not directed at children under 13. We do not knowingly collect personal information from children.</p>
 
-<h2>7. Your choices</h2>
+<h2>8. Your choices</h2>
 <ul>
   <li>Revoke camera, photos, or notification permissions in system Settings.</li>
-  <li>Delete documents inside the App or by uninstalling (local data is removed with the app sandbox).</li>
-  <li>Disconnect cloud providers and delete remote backups from those services.</li>
+  <li>Delete documents inside the App. Uninstalling also deletes the documents saved inside it, and that cannot be undone — export them first if they matter to you.</li>
+  <li>Disconnect cloud providers in the App, and delete remote backups from those services directly.</li>
 </ul>
 
-<h2>8. Contact</h2>
-<p>Questions about this policy: contact the developer via the email address listed on the MythoScan Google Play / App Store listing (“Contact developer” / “App Support”).</p>
-<p>Developer: Aykms</p>
+<h2>9. Contact</h2>
+<p>Questions about this policy, or help with the App: see the <a href="./support.html">MythoScan Support page</a>, which lists our contact address.</p>
+<p>Developer: Mutlu Şen (published on Google Play as “Aykms”).</p>
 </section>
 
+<!-- ─────────────────────────────  TÜRKÇE  ───────────────────────────── -->
 <section id="tr">
 <h1>MythoScan Gizlilik Politikası</h1>
-<p class="meta">Son güncelleme: 24 Temmuz 2026 · Paket: com.ms.mythoscan</p>
+<p class="meta">Son güncelleme: 30 Temmuz 2026 · Uygulama kimliği: com.ms.mythoscan</p>
 <p>MythoScan (“Uygulama”), belgelerinizi cihazınızda tarayan bir uygulamadır. Bu politika, hangi verilerin işlendiğini ve neleri <em>toplamadığımızı</em> açıklar.</p>
 
 <h2>1. Özet</h2>
 <ul>
   <li><strong>Hesap yok.</strong> MythoScan hesabı oluşturmanız gerekmez.</li>
-  <li><strong>MythoScan sunucusu yok.</strong> Taramalar, PDF’ler, OCR metni ve imzalar cihazınızda kalır (veya sizin seçtiğiniz bulut depolamaya gider).</li>
+  <li><strong>MythoScan sunucusu yok.</strong> Taramalar, PDF’ler, tanınan metin ve imzalar cihazınızda kalır (veya sizin seçtiğiniz bulut depolamaya gider).</li>
   <li><strong>Reklam ve reklam takibi yok.</strong></li>
   <li><strong>İsteğe bağlı satın almalar</strong> Google Play / Apple üzerinden işlenir; kart bilgilerinizi görmeyiz.</li>
 </ul>
 
 <h2>2. Cihazda işlenen veriler</h2>
+<p>Uygulamanın eriştiği izinler:</p>
 <ul>
   <li><strong>Kamera</strong> — belge fotoğrafı çekmek için.</li>
   <li><strong>Fotoğraf galerisi</strong> — görüntü içe aktarma veya dışa aktarma için.</li>
-  <li><strong>Yerel depolama</strong> — PDF, küçük resim, OCR yan dosyaları ve tercihler için.</li>
-  <li><strong>Bildirimler</strong> (isteğe bağlı) — yalnızca son kullanma tarihi hatırlatıcılarını açarsanız.</li>
+  <li><strong>Yerel depolama</strong> — PDF, küçük resim, tanınan metin ve tercihler için.</li>
+  <li><strong>Bildirimler</strong> (isteğe bağlı) — yalnızca takip ettiğiniz belgeler için son kullanma hatırlatıcılarını açarsanız. Bunlar cihazınızda zamanlanır; hiçbir sunucu göndermez.</li>
 </ul>
-<p>Belge görüntüleri, OCR metni, son kullanma tarihi için MRZ alanları, bütünlük özetleri ve çizilen imzalar <strong>cihaz üzerinde</strong> işlenir. Bunları MythoScan sunucularına yüklemeyiz. MRZ’den kimlik sahibi adı gibi kişisel alanlar dosya meta verisine yazılmaz.</p>
+<p>Belge görüntüleri, tanınan metin, son kullanma tarihi için okunan MRZ alanları, bütünlük özetleri ve çizilen imzalar <strong>cihaz üzerinde</strong> işlenir. Bunları MythoScan sunucularına yüklemeyiz. MRZ’den kimlik sahibi adı gibi kişisel alanlar dosya adına veya dosya meta verisine yazılmaz.</p>
 
 <h2>3. İsteğe bağlı bulut yedekleme</h2>
-<p>Bulut yedeklemeyi açarsanız dosyalar sizin bağladığınız sağlayıcıya (Google Drive, Dropbox, iCloud vb.) yüklenir. İsteğe bağlı uçtan uca şifreleme, parolanız olmadan blob içeriğini okunamaz kılar.</p>
+<p>Bulut yedekleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Açarsanız dosyalar sizin bağladığınız sağlayıcıya — iCloud Drive, Google Drive veya Dropbox — kendi hesabınız altında yüklenir. İsteğe bağlı uçtan uca şifreleme, dosya içeriğini parolanız olmadan okunamaz kılar; bu parola bize hiç iletilmez ve bizim de dahil olduğumuz hiç kimse tarafından sıfırlanamaz. MythoScan o bulut depolamayı işletmez ve oradaki dosyalarınızı okuyamaz.</p>
 
-<h2>4. Satın almalar (MythoScan Pro)</h2>
-<p>Uygulama içi satın almalar Google Play Faturalandırması veya Apple üzerinden yapılır. Makbuz doğrulama için RevenueCat kullanılabilir. Tam ödeme bilgilerinizi almayız.</p>
+<h2>4. Bulut sağlayıcısına giriş</h2>
+<p>Google Drive veya Dropbox bağlamak, ilgili sağlayıcının kendi giriş bileşenini Uygulama içinde kullanır. Bu <strong>yalnızca</strong> Bulut Yedekleme içinde ve yalnızca Uygulamanın yedek dosyalarını sizin kendi depolamanıza yazabilmesi için olur. MythoScan hesabı oluşturmaz ve Uygulamaya giriş yolu değildir.</p>
+<p>Google’ın giriş bileşeni, <strong>adınızı, e-posta adresinizi, telefon numaranızı, kaba konumunuzu, kullanıcı kimliğinizi, cihaz kimliğinizi ve kullanım verilerinizi</strong> Google kimliğinize bağlı olarak, uygulama işlevleri ve Google’ın kendi analitiği için toplayabileceğini beyan eder. <strong>Bu genişlik Google’ın bileşeninden gelir, MythoScan’den değil</strong>: Uygulama yalnızca Drive’ınıza dosya yazma izni ister; bu alanları almaz, istemez ve saklamaz. Bileşen Uygulamanın bir parçası olduğu için platformlar bunu bizim beyan etmemizi gerektirir; mağaza gizlilik etiketimizde bu yüzden görünür. Google Drive yedeklemeyi hiç açmazsanız hiç karşılaşmazsınız.</p>
+<p>Dropbox standart bir web girişiyle bağlanır ve Uygulamaya Dropbox’ınızdaki uygulamaya özel bir klasöre erişim verir. iCloud Drive cihazınızdaki mevcut Apple Hesabını kullanır, ayrı bir giriş gerektirmez.</p>
 
-<h2>5. Analitik</h2>
-<p>Üçüncü taraf reklam veya davranışsal analitik SDK’sı yoktur. Mağaza platformları kendi politikalarına göre kurulum/çökme istatistikleri toplayabilir.</p>
+<h2>5. Satın almalar (MythoScan Pro)</h2>
+<p>Uygulama içi satın almalar Google Play Faturalandırması (Android) veya Apple Uygulama İçi Satın Alma (iOS) üzerinden yapılır. Makbuz doğrulaması, satın alma altyapısı olarak RevenueCat kullanır; RevenueCat, Pro özelliklerini açmak amacıyla <strong>satın alma geçmişinizi</strong> ve uygulama tarafından üretilen bir tanımlayıcıyı işler. Bu tanımlayıcı adınız veya e-postanız değildir ve satın alma verisi reklam için kullanılmaz. Tam ödeme bilgilerinizi almayız. Satın alma durumu, Pro özelliklerinin çevrimdışı açılabilmesi için cihazınızda da tutulur.</p>
 
-<h2>6. Çocuklar</h2>
-<p>Uygulama 13 yaş altı çocuklara yönelik değildir.</p>
+<h2>6. Analitik ve çökme raporlama</h2>
+<p>MythoScan üçüncü taraf reklam veya davranışsal analitik SDK’sı içermez ve uygulamalar ya da siteler arası takip yapmaz. Mağaza platformları (Google Play / Apple) kendi politikalarına göre kurulum ve çökme istatistikleri toplayabilir.</p>
 
-<h2>7. İletişim</h2>
-<p>Mağaza sayfasındaki “Geliştiriciyle iletişim” e-posta adresini kullanın. Geliştirici: Aykms</p>
+<h2>7. Çocuklar</h2>
+<p>Uygulama 13 yaş altı çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>
+
+<h2>8. Seçenekleriniz</h2>
+<ul>
+  <li>Kamera, fotoğraf veya bildirim izinlerini sistem Ayarlar’dan geri alabilirsiniz.</li>
+  <li>Belgeleri Uygulama içinden silebilirsiniz. Uygulamayı kaldırmak da içinde kayıtlı belgeleri siler ve bu geri alınamaz — sizin için önemliyse önce dışa aktarın.</li>
+  <li>Bulut sağlayıcılarının bağlantısını Uygulama içinden kesebilir, uzak yedekleri doğrudan o servislerden silebilirsiniz.</li>
+</ul>
+
+<h2>9. İletişim</h2>
+<p>Bu politikayla ilgili sorular veya Uygulama hakkında yardım için: iletişim adresimizin yazılı olduğu <a href="./support.html">MythoScan Destek sayfası</a>.</p>
+<p>Geliştirici: Mutlu Şen (Google Play’de “Aykms” adıyla yayınlanır).</p>
 </section>
 
+<!-- ─────────────────────────────  DEUTSCH  ───────────────────────────── -->
 <section id="de">
 <h1>MythoScan Datenschutzerklärung</h1>
-<p class="meta">Zuletzt aktualisiert: 24. Juli 2026 · Paket: com.ms.mythoscan</p>
-<p>MythoScan („die App“) ist ein Dokumentenscanner, der auf Ihrem Gerät läuft. Diese Erklärung beschreibt, welche Daten verarbeitet werden und was wir <em>nicht</em> erheben.</p>
+<p class="meta">Zuletzt aktualisiert: 30. Juli 2026 · App-ID: com.ms.mythoscan</p>
+<p>MythoScan („die App“) ist ein Dokumentenscanner, der auf Ihrem Gerät läuft. Diese Erklärung beschreibt, welche Daten die App verarbeitet und was wir <em>nicht</em> erheben.</p>
+
+<h2>1. Zusammenfassung</h2>
 <ul>
-  <li><strong>Kein Konto.</strong></li>
-  <li><strong>Keine MythoScan-Server</strong> für Scans/PDFs — Daten bleiben auf dem Gerät (oder in von Ihnen gewähltem Cloud-Speicher).</li>
-  <li><strong>Keine Werbung, kein Ad-Tracking.</strong></li>
-  <li><strong>In-App-Käufe</strong> über Google Play / Apple; wir sehen keine Kartendaten.</li>
+  <li><strong>Kein Konto erforderlich.</strong> Sie erstellen kein MythoScan-Konto.</li>
+  <li><strong>Keine MythoScan-Server.</strong> Scans, PDFs, erkannter Text und Signaturen bleiben auf Ihrem Gerät (oder in einem von <em>Ihnen</em> gewählten Cloud-Speicher).</li>
+  <li><strong>Keine Werbung und kein Werbe-Tracking.</strong></li>
+  <li><strong>Optionale Käufe</strong> werden über Google Play / Apple abgewickelt; wir sehen Ihre Kartendaten nie.</li>
 </ul>
-<p>Kamera, Fotomediathek, lokaler Speicher und optionale Benachrichtigungen werden nur für die App-Funktionen genutzt. OCR und optionale Cloud-Backups laufen wie oben beschrieben. Kontakt: E-Mail in der Store-Listing („Entwickler kontaktieren“). Entwickler: Aykms</p>
+
+<h2>2. Daten, die die App auf Ihrem Gerät verarbeitet</h2>
+<p>Die App benötigt Zugriff auf:</p>
+<ul>
+  <li><strong>Kamera</strong> — um Dokumente zu fotografieren.</li>
+  <li><strong>Fotomediathek</strong> — wenn Sie Bilder importieren oder exportierte Fotos speichern.</li>
+  <li><strong>Lokalen Speicher</strong> — für PDFs, Miniaturbilder, erkannten Text und Einstellungen.</li>
+  <li><strong>Benachrichtigungen</strong> (optional) — nur wenn Sie Ablauferinnerungen für verfolgte Dokumente aktivieren. Diese werden auf Ihrem Gerät geplant; kein Server versendet sie.</li>
+</ul>
+<p>Dokumentbilder, erkannter Text, für die Ablauferkennung gelesene MRZ-Felder, Integritäts-Hashes und gezeichnete Signaturen werden <strong>auf dem Gerät</strong> verarbeitet. Wir laden sie nicht auf von MythoScan betriebene Server. Die App speichert bewusst keine personenbezogenen Identitätsdaten aus der MRZ (etwa Namen von Inhabern) in Dateinamen oder Dateimetadaten.</p>
+
+<h2>3. Optionales Cloud-Backup</h2>
+<p>Das Cloud-Backup ist optional und standardmäßig ausgeschaltet. Wenn Sie es aktivieren, werden Dateien zu einem von <em>Ihnen</em> verbundenen Anbieter — iCloud Drive, Google Drive oder Dropbox — unter Ihrem eigenen Konto hochgeladen. Die optionale Ende-zu-Ende-Verschlüsselung hält Dateiinhalte ohne Ihre Passphrase unlesbar; diese wird nie an uns übertragen und kann von niemandem zurückgesetzt werden, auch nicht von uns. MythoScan betreibt diesen Cloud-Speicher nicht und kann Ihre dortigen Dateien nicht lesen.</p>
+
+<h2>4. Anmeldung bei einem Cloud-Anbieter</h2>
+<p>Das Verbinden von Google Drive oder Dropbox nutzt die Anmeldekomponente des jeweiligen Anbieters innerhalb der App. Dies geschieht <strong>ausschließlich</strong> im Bereich Cloud-Backup und nur, damit die App Backup-Dateien in Ihren eigenen Speicher schreiben kann. Es entsteht kein MythoScan-Konto, und es ist kein Zugang zur App.</p>
+<p>Googles Anmeldekomponente erklärt, dass sie Ihren <strong>Namen, Ihre E-Mail-Adresse, Ihre Telefonnummer, Ihren ungefähren Standort, Ihre Nutzer-ID, Ihre Geräte-ID und Nutzungsdaten</strong> erheben kann, verknüpft mit Ihrer Google-Identität, für App-Funktionen und Googles eigene Analyse. <strong>Dieser Umfang stammt von Googles Komponente, nicht von MythoScan</strong>: Die App bittet lediglich um die Erlaubnis, Dateien in Ihrer Drive zu speichern, und erhält, verlangt oder speichert diese Felder nicht. Da die Komponente Teil der App ist, verlangen die Plattformen, dass wir sie offenlegen — deshalb erscheint sie auf unserem Datenschutzlabel im Store. Wenn Sie das Google-Drive-Backup nie aktivieren, begegnet sie Ihnen nie.</p>
+<p>Dropbox wird über eine übliche Web-Anmeldung verbunden und gewährt der App Zugriff auf einen app-spezifischen Ordner in Ihrer Dropbox. iCloud Drive nutzt den bestehenden Apple-Account Ihres Geräts und erfordert keine separate Anmeldung.</p>
+
+<h2>5. Käufe (MythoScan Pro)</h2>
+<p>In-App-Käufe werden über Google Play Billing (Android) oder Apple In-App-Kauf (iOS) abgewickelt. Die Belegprüfung nutzt RevenueCat als Kaufinfrastruktur; RevenueCat verarbeitet Ihren <strong>Kaufverlauf</strong> und eine von der App erzeugte Kennung, um Pro-Funktionen freizuschalten. Diese Kennung ist nicht Ihr Name oder Ihre E-Mail-Adresse, und Kaufdaten werden nicht für Werbung verwendet. Wir erhalten Ihre vollständigen Zahlungsinformationen nicht. Der Kaufstatus wird zusätzlich auf dem Gerät gespeichert, damit Pro-Funktionen offline freigeschaltet werden können.</p>
+
+<h2>6. Analyse und Absturzberichte</h2>
+<p>MythoScan enthält keine Werbe-SDKs und keine SDKs für Verhaltensanalyse und betreibt kein app- oder websiteübergreifendes Tracking. Die Plattform-Stores (Google Play / Apple) können nach ihren eigenen Richtlinien Installations- und Absturzstatistiken erheben.</p>
+
+<h2>7. Kinder</h2>
+<p>Die App richtet sich nicht an Kinder unter 13 Jahren. Wir erheben nicht wissentlich personenbezogene Daten von Kindern.</p>
+
+<h2>8. Ihre Wahlmöglichkeiten</h2>
+<ul>
+  <li>Widerrufen Sie Kamera-, Foto- oder Benachrichtigungsberechtigungen in den Systemeinstellungen.</li>
+  <li>Löschen Sie Dokumente in der App. Auch das Deinstallieren löscht die darin gespeicherten Dokumente, und das lässt sich nicht rückgängig machen — exportieren Sie sie vorher, wenn sie Ihnen wichtig sind.</li>
+  <li>Trennen Sie Cloud-Anbieter in der App und löschen Sie entfernte Backups direkt bei diesen Diensten.</li>
+</ul>
+
+<h2>9. Kontakt</h2>
+<p>Fragen zu dieser Erklärung oder Hilfe zur App: siehe die <a href="./support.html">MythoScan-Supportseite</a>, auf der unsere Kontaktadresse steht.</p>
+<p>Entwickler: Mutlu Şen (bei Google Play veröffentlicht als „Aykms“).</p>
 </section>
+
 </body>
 </html>
